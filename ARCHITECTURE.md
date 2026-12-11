@@ -36,7 +36,7 @@ Each of `theme/Vitrine` and `plugin/vitrine` holds everything Obsidian's communi
 ## Global Side Effects
 
 - Changes the OS window material for Obsidian's main window while the plugin is enabled, and resets it to `none` when the plugin unloads.
-- Mutates `<body>`: classes, inline CSS variables and a hidden `<svg>` of filters.
+- Mutates `<body>` in the main window and every pop-out window: classes, inline CSS variables and a hidden `<svg>` of filters.
 - Writes `data.json` in the plugin's folder through Obsidian's `saveData`, at most once per 600 ms of changes.
 - Copy diagnostics writes to the clipboard.
 

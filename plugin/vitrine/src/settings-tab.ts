@@ -52,7 +52,7 @@ export class VitrineSettingTab extends PluginSettingTab {
     const { plugin } = this;
     const isCustom = () => plugin.settings.look === "custom";
     const advanced = () => plugin.settings.showAdvanced;
-    const mode: Mode = document.body.classList.contains("theme-light") ? "light" : "dark";
+    const mode: Mode = activeDocument.body.classList.contains("theme-light") ? "light" : "dark";
 
     return [
       warning("Theme", () => this.themeWarning()),
@@ -233,7 +233,7 @@ export class VitrineSettingTab extends PluginSettingTab {
   }
 
   private modeSliders(mode: Mode): SettingDefinition[] {
-    const showWindowTint = Platform.isWin || document.body.classList.contains("is-translucent");
+    const showWindowTint = Platform.isWin || activeDocument.body.classList.contains("is-translucent");
     return (Object.keys(MODE_FIELDS) as ModeKey[])
       .filter((key) => key !== "windowTint" || showWindowTint)
       .map((key) => {

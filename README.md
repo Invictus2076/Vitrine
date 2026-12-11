@@ -78,7 +78,7 @@ The mode-specific sliders edit the values of whichever mode Obsidian is in.
 
 - The translucent window needs Windows 11 22H2 or later with **transparency effects** on. Windows draws a solid colour instead when transparency effects or battery saver are on, and Vitrine can't detect that.
 - Windows does the wallpaper blur, so its strength can't be changed. Refraction bends what is inside the window, not the wallpaper.
-- Mac and Linux get the theme, presets and refraction, but no window material. Pop-out windows stay solid and get no refraction.
+- Mac and Linux get the theme, presets and refraction, but no window material. Pop-out windows get the glass panels, headings and refraction, but stay solid: the window material reaches only the main window.
 - Without the plugin, the theme uses the Vitrine preset's look with glass on H1, H2 and the note title.
 - Don't run it alongside other plugins that set the window material, such as Pseudo Mica or Translucent BG.
 - Only Obsidian 1.15.0 has been tested.

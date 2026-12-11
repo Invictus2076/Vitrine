@@ -46,7 +46,7 @@ Pure modules (`glass.ts`, `state.ts`, `css.ts`, `displacement.ts`, `diagnostics.
 
 - `onload` reads `data.json`, applies the look and the window material, adds the settings tab and the `copy-diagnostics` command, and registers cleanup. Cleanup saves any pending change, stops refraction, removes the plugin's body classes and variables, and removes the window material.
 - `update` applies the look at once and writes `data.json` 600 ms after the last change. `onExternalSettingsChange` reloads and re-applies settings changed on disk, for example by Sync.
-- `applyLook` toggles body classes, sets `--vt-*` variables inline on `<body>`, and creates, retunes or stops the `Refractor`.
+- `applyLook` toggles body classes, sets `--vt-*` variables inline on `<body>`, and creates, retunes or stops a `Refractor`, in the main window and every pop-out window. Pop-outs are picked up from the layout once it is ready and from `window-open`, and cleared on `window-close`. The `is-translucent` class goes only on the main window's `<body>`, the one window the material reaches.
 - `applyMaterial` and cleanup call `BrowserWindow.setBackgroundMaterial` through `@electron/remote`, add or remove `is-translucent`, and log to `console.error` on failure.
 - `Refractor` appends a hidden `<svg class="lg-refraction-defs">` (kept out of the layout by `styles.css`) to `<body>` and one `<filter>` per panel, sets `--lg-refract` on each panel, observes `<body>` for added and removed nodes, and keeps PNG data URLs in memory.
 - `copyDiagnostics` reads computed styles and the OS version, writes a text report to the clipboard and shows a notice. It sends nothing over the network.

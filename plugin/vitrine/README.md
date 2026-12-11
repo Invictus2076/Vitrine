@@ -7,7 +7,7 @@ The Obsidian plugin package: its manifest, build setup, source and tests. esbuil
 ## Interface
 
 - Source: [`./src/README.md`](./src/README.md). Presets, saved settings, the plugin–theme contract, refraction, the settings tab, the window material and diagnostics.
-- `manifest.json`: id `vitrine`, name `Vitrine`, version `1.1.0`, `minAppVersion` `1.15.0`, `isDesktopOnly: true`. Obsidian 1.15.0 is the only version tested.
+- `manifest.json`: id `vitrine`, name `Vitrine`, version `1.2.0`, `minAppVersion` `1.15.0`, `isDesktopOnly: true`. Obsidian 1.15.0 is the only version tested.
 - `versions.json`: maps each plugin version to its minimum Obsidian version, as Obsidian's community list expects.
 - `esbuild.config.mjs`: entry `src/main.ts`, output `main.js`, format `cjs`, target `es2022`, externals `obsidian`, `electron`, `@electron/remote`, `@codemirror/*`. With the argument `production` it builds once with no source map; with no argument it watches and rebuilds with inline source maps.
 - `package.json` scripts:
