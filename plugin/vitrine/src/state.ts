@@ -121,7 +121,7 @@ export function migrateV1(old: V1Settings): Record<string, unknown> {
 export function loadSettings(saved: unknown): VitrineSettings {
   let data = (saved && typeof saved === "object" ? saved : {}) as Record<string, unknown>;
   const isV1 = data.schemaVersion === undefined && ("windowTint" in data || "glassHeadings" in data || "blurPx" in data);
-  if (isV1) data = migrateV1(data as V1Settings);
+  if (isV1) data = migrateV1(data);
 
   const defaults = defaultSettings();
   const rawCustom = data.custom as { basedOn?: unknown; values?: unknown } | null | undefined;

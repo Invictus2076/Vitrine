@@ -9,7 +9,7 @@ rm -rf "$out/vitrine-plugin" "$out/vitrine-theme"
 mkdir -p "$out/vitrine-plugin" "$out/vitrine-theme"
 
 plugin="$here/plugin/vitrine"
-for f in LICENSE manifest.json versions.json package.json package-lock.json tsconfig.json tsconfig.test.json esbuild.config.mjs .gitignore; do
+for f in LICENSE manifest.json versions.json package.json package-lock.json tsconfig.json tsconfig.test.json esbuild.config.mjs styles.css .gitignore; do
   cp "$plugin/$f" "$out/vitrine-plugin/$f"
 done
 cp -r "$plugin/src" "$out/vitrine-plugin/src"
@@ -22,6 +22,9 @@ for t in "$plugin"/test/*.test.ts; do
 done
 cp "$here/tools/release/plugin.README.md" "$out/vitrine-plugin/README.md"
 cp "$here/tools/release/plugin.DEVELOPING.md" "$out/vitrine-plugin/DEVELOPING.md"
+# A version tag builds, tests and attests the release files, then opens a draft release
+mkdir -p "$out/vitrine-plugin/.github/workflows"
+cp "$here/tools/release/plugin.release.yml" "$out/vitrine-plugin/.github/workflows/release.yml"
 
 theme="$here/theme/Vitrine"
 cp "$theme/LICENSE" "$theme/manifest.json" "$theme/theme.css" "$out/vitrine-theme/"

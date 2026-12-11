@@ -1,0 +1,8 @@
+/* Holds the SVG filters that refract floating panels. It takes no space and catches no clicks. */
+.lg-refraction-defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+  pointer-events: none;
+}

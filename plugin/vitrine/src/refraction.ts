@@ -43,12 +43,14 @@ export class Refractor {
   private readonly resizeObserver: ResizeObserver;
   private readonly mutationObserver: MutationObserver;
   private frame = 0;
+  /** The window the pending frame was requested from, so it can be cancelled there. */
+  private frameWindow: Window = window;
   private rebuildTimer = 0;
   private nextId = 0;
 
   constructor(private readonly doc: Document, private options: RefractionOptions) {
+    // styles.css keeps the holder out of the layout
     this.svg = this.svgElement("svg", { class: "lg-refraction-defs", "aria-hidden": "true", width: 0, height: 0 }) as SVGSVGElement;
-    this.svg.style.cssText = "position:absolute;width:0;height:0;overflow:hidden;pointer-events:none";
     this.svg.appendChild(this.svgElement("defs", {}));
     this.resizeObserver = new ResizeObserver((entries) => {
       for (const entry of entries) this.schedule(entry.target as HTMLElement);
@@ -72,7 +74,8 @@ export class Refractor {
   }
 
   stop(): void {
-    cancelAnimationFrame(this.frame);
+    this.frameWindow.cancelAnimationFrame(this.frame);
+    this.frame = 0;
     window.clearTimeout(this.rebuildTimer);
     this.mutationObserver.disconnect();
     this.resizeObserver.disconnect();
@@ -110,7 +113,7 @@ export class Refractor {
   }
 
   private scan(node: Node): void {
-    if (!(node instanceof HTMLElement) || this.svg.contains(node)) return;
+    if (!node.instanceOf(HTMLElement) || this.svg.contains(node)) return;
     if (node.matches(GLASS_SELECTOR)) this.track(node);
     node.querySelectorAll<HTMLElement>(GLASS_SELECTOR).forEach((element) => this.track(element));
   }
@@ -177,7 +180,9 @@ export class Refractor {
   private schedule(element: HTMLElement): void {
     this.pending.add(element);
     if (this.frame) return;
-    this.frame = requestAnimationFrame(() => {
+    // The element's own window, so panels in a popout window keep updating
+    this.frameWindow = element.win;
+    this.frame = this.frameWindow.requestAnimationFrame(() => {
       this.frame = 0;
       for (const target of this.pending) this.resize(target);
       this.pending.clear();
@@ -202,7 +207,7 @@ export class Refractor {
     const cached = this.mapCache.get(key);
     if (cached) return cached;
 
-    const canvas = this.doc.createElement("canvas");
+    const canvas = createEl("canvas");
     canvas.width = width;
     canvas.height = height;
     canvas.getContext("2d")!.putImageData(new ImageData(displacementPixels(width, height, bezel), width, height), 0, 0);
@@ -219,7 +224,7 @@ export class Refractor {
   }
 
   private svgElement(tag: string, attributes: Record<string, string | number>): SVGElement {
-    const element = this.doc.createElementNS(SVG_NS, tag) as SVGElement;
+    const element = this.doc.createElementNS(SVG_NS, tag);
     for (const [name, value] of Object.entries(attributes)) element.setAttribute(name, String(value));
     return element;
   }

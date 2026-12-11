@@ -24,7 +24,7 @@ Presets, a translucent window and refracting glass panels for the [Vitrine theme
 3. Enable **Vitrine**, and restart Obsidian.
 4. On Windows, set **Settings → Appearance → Window frame style** to **Hidden** or **Obsidian frame**.
 
-To install by hand, download `main.js` and `manifest.json` from the [latest release](https://github.com/Invictus2076/vitrine-plugin/releases/latest) into `.obsidian/plugins/vitrine/` in your vault, then enable the plugin.
+To install by hand, download `main.js`, `manifest.json` and `styles.css` from the [latest release](https://github.com/Invictus2076/vitrine-plugin/releases/latest) into `.obsidian/plugins/vitrine/` in your vault, then enable the plugin.
 
 ## Presets
 
@@ -86,6 +86,10 @@ The mode-specific sliders edit the values of whichever mode Obsidian is in.
 - **Text behind a panel shows through sharp.** Check that **Panel blur** is on under Performance. If it is, run **Copy diagnostics** and include the report in a bug report.
 - **Text is hard to read on a bright wallpaper.** Raise **Window tint** and **Panel tint**, or pick Frosted.
 - **Something looks wrong after an Obsidian update.** Run **Copy diagnostics** and paste the report into your bug report.
+
+## Privacy
+
+Vitrine makes no network requests and collects nothing. It touches the clipboard only when you run **Copy diagnostics**, from the command or the button in its settings tab: it then writes the report to the clipboard, and nothing else. It never reads the clipboard. The report holds the plugin, Obsidian, Electron and Chrome versions, your operating system, the Vitrine settings and a few computed styles, and stays on your computer until you paste it somewhere.
 
 ## Building
 

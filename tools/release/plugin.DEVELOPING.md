@@ -33,7 +33,7 @@ The theme reads every `--vt-*` variable with a fallback equal to the Vitrine pre
 1. Set the same version in `manifest.json`, `package.json` and `versions.json` here, and in the theme's `manifest.json`.
 2. `npm run build && npm test`.
 3. Do the manual checks below.
-4. Create a GitHub release whose tag is exactly the version, and attach `main.js` and `manifest.json`. Do the same in the theme repository, attaching `theme.css` and `manifest.json`.
+4. Push a tag that is exactly the version, such as `1.2.0`. The release workflow (`.github/workflows/release.yml`) builds and tests it, attests `main.js`, `manifest.json` and `styles.css` with build provenance, and opens a draft release with the three files attached. Check the draft, then publish it. In the theme repository, create the release by hand, attaching `theme.css` and `manifest.json`.
 
 ## Manual checks
 

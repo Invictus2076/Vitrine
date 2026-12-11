@@ -7,6 +7,9 @@ import { VitrineSettingTab } from "./settings-tab.ts";
 import { effectiveValues, loadSettings, type VitrineSettings } from "./state.ts";
 import { currentWindow, nodeRequire, type MaterialStatus } from "./window-material.ts";
 
+/** Electron's process object, present in Obsidian's desktop renderer. Only the version list is read. */
+declare const process: { readonly versions: Readonly<Partial<Record<string, string>>> };
+
 export default class VitrinePlugin extends Plugin {
   declare settings: VitrineSettings;
   materialStatus: MaterialStatus = "off";
@@ -112,7 +115,7 @@ export default class VitrinePlugin extends Plugin {
       const s = getComputedStyle(el);
       return { "backdrop-filter": s.backdropFilter, "background-color": s.backgroundColor, "border-radius": s.borderRadius };
     };
-    let os = navigator.platform;
+    let os = Platform.isWin ? "Windows" : Platform.isMacOS ? "macOS" : Platform.isLinux ? "Linux" : "unknown";
     try {
       const nodeOs = nodeRequire("os") as { type(): string; release(): string };
       os = `${nodeOs.type()} ${nodeOs.release()}`;
@@ -122,8 +125,8 @@ export default class VitrinePlugin extends Plugin {
     const report = formatDiagnostics({
       pluginVersion: this.manifest.version,
       obsidianVersion: apiVersion,
-      electron: navigator.userAgent.match(/Electron\/([\d.]+)/)?.[1] ?? "unknown",
-      chrome: navigator.userAgent.match(/Chrome\/([\d.]+)/)?.[1] ?? "unknown",
+      electron: process.versions.electron ?? "unknown",
+      chrome: process.versions.chrome ?? "unknown",
       os,
       colourScheme: document.body.classList.contains("theme-light") ? "light" : "dark",
       theme: this.themeState(),

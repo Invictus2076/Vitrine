@@ -37,7 +37,7 @@ Pure modules (`glass.ts`, `state.ts`, `css.ts`, `displacement.ts`, `diagnostics.
 - `glassVariables` writes each per-mode value under a `--vt-dark-*` and a `--vt-light-*` name, and never the theme's own `--lg-*` names. The theme picks the right one.
 - `Refractor` caches maps by panel size and edge width. Changing the edge width clears the cache and redraws every tracked panel, 150 ms after the last change. Strength and fringe changes update the filters at once.
 - `channelScales` gives red the full strength and moves green and blue down by `fringe` percent per step.
-- `VitrineSettingTab` never rebuilds itself while a slider moves: it updates the preset dropdown, its description and the reset button in place.
+- `VitrineSettingTab` declares its rows in `getSettingDefinitions()`, and reads and writes their values through `getControlValue` and `setControlValue`. Choosing a preset, resetting, changing the window material or showing advanced settings calls `update()` to rebuild the rows. It never rebuilds itself while a slider moves: it updates the preset dropdown and its description in place, and `refreshDomState()` shows or hides the reset button.
 - `currentWindow()` returns a window only if it has `setBackgroundMaterial`, and `null` on any error. `applyMaterial()` sets `materialStatus` to `"unsupported-os"`, `"off"`, `"no-api"`, `"failed"` or `"on"`. The plugin adds `is-translucent` only if the body didn't have it, and removes it only if it added it.
 - Refraction starts only after `app.workspace.layoutReady`, and at most one `Refractor` exists.
 - Panels go through the `Refractor`'s SVG filter whenever they blur or bend (`needsPanelFilter` in `glass.ts`). The filter runs even at strength 0, because in a translucent Windows window the browser draws no blur behind a panel unless its backdrop filter includes an SVG filter. Measured in Obsidian 1.15.0 (Electron 44) on Windows 11.
@@ -48,7 +48,7 @@ Pure modules (`glass.ts`, `state.ts`, `css.ts`, `displacement.ts`, `diagnostics.
 - `update` applies the look at once and writes `data.json` 600 ms after the last change. `onExternalSettingsChange` reloads and re-applies settings changed on disk, for example by Sync.
 - `applyLook` toggles body classes, sets `--vt-*` variables inline on `<body>`, and creates, retunes or stops the `Refractor`.
 - `applyMaterial` and cleanup call `BrowserWindow.setBackgroundMaterial` through `@electron/remote`, add or remove `is-translucent`, and log to `console.error` on failure.
-- `Refractor` appends a hidden `<svg class="lg-refraction-defs">` to `<body>` and one `<filter>` per panel, sets `--lg-refract` on each panel, observes `<body>` for added and removed nodes, and keeps PNG data URLs in memory.
+- `Refractor` appends a hidden `<svg class="lg-refraction-defs">` (kept out of the layout by `styles.css`) to `<body>` and one `<filter>` per panel, sets `--lg-refract` on each panel, observes `<body>` for added and removed nodes, and keeps PNG data URLs in memory.
 - `copyDiagnostics` reads computed styles and the OS version, writes a text report to the clipboard and shows a notice. It sends nothing over the network.
 - The settings tab shows notices when a slider replaces an older Custom.
 
